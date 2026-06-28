@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>نظام تسجيل بيانات الموظفين - منيرة ابكر</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f2f2f2;
+    direction:rtl;
+    margin: 0;
+    padding: 0;
+}
+
+img{
+    border-radius:10px;
+}
+
+fieldset{
+    width:80%;
+    margin:20px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    border: 1px solid #ccc;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+input, select{
+    width: 98%;
+    padding:10px;
+    margin:8px 0;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.buttons-container {
+    margin-top: 15px;
+}
+
+button{
+    padding:10px 25px;
+    background:green;
+    color:white;
+    border:0;
+    border-radius:5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: darkgreen;
+}
+
+.reset-btn {
+    padding:10px 25px;
+    background:#e74c3c;
+    color:white;
+    border:0;
+    border-radius:5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-right: 10px;
+}
+
+.reset-btn:hover {
+    background: #c0392b;
+}
+
+table{
+    width:80%;
+    margin:20px auto;
+    background:white;
+    border-collapse:collapse;
+}
+
+td,th{
+    border:1px solid gray;
+    padding:10px;
+    text-align:center;
+}
+
+th {
+    background-color: #f8f9fa;
+}
+
+footer{
+    text-align:center;
+    color: #2c3e50;
+    margin: 30px 0;
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: bold;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<img src="mov.jpg" width="100%">
+
+
+<h2 align="center">
+نظام تسجيل بيانات الموظفين
+</h2>
+
+
+
+<fieldset>
+
+<legend>
+<img src="so.jpg" width="100">
+</legend>
+
+
+<label>اسم الموظف:</label>
+<input type="text" id="name">
+
+
+<label>رقم الهاتف:</label>
+<input type="tel" id="phone">
+
+
+<label>الإيميل الموثق:</label>
+<input type="email" id="email">
+
+
+<label>قسم التوظيف:</label>
+
+<select id="department">
+
+<option>صيانة الحاسوب</option>
+<option>مبرمج مواقع</option>
+<option>مصمم أزياء</option>
+<option>محلل بيانات</option>
+
+</select>
+
+
+<label>الراتب الأساسي:</label>
+<input type="number" id="salary">
+
+<div class="buttons-container">
+    <button onclick="registerEmployee()">
+    تسجيل الموظف
+    </button>
+
+    <button type="button" class="reset-btn" onclick="clearFields()">
+    مسح البيانات
+    </button>
+</div>
+
+</fieldset>
+
+
+
+<h3 align="center">
+بيانات الموظفين المسجلين
+</h3>
+
+
+<table>
+
+<tr>
+<th>الاسم</th>
+<th>الهاتف</th>
+<th>الإيميل</th>
+<th>القسم</th>
+<th>الراتب</th>
+</tr>
+
+<tbody id="data"></tbody>
+
+</table>
+
+
+
+<hr>
+
+
+<footer>
+    تمت البرمجة بواسطة الطالبة: منيرة ابكر أحمد <br>
+    جامعة الفاشر - كلية العلوم الرياضية - تخصص إحصاء وحاسوب <br>
+    الدفعة الأولى - الفصل الدراسي السابع (ف 7)
+</footer>
+
+
+
+<script>
+
+function registerEmployee(){
+
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+let email=document.getElementById("email").value;
+let department=document.getElementById("department").value;
+let salary=document.getElementById("salary").value;
+
+
+if(name === "" || phone === "" || salary === "") {
+    alert("يرجى ملء البيانات الأساسية أولاً");
+    return;
+}
+
+let row=`
+<tr>
+<td>${name}</td>
+<td>${phone}</td>
+<td>${email}</td>
+<td>${department}</td>
+<td>${salary}</td>
+</tr>
+`;
+
+
+document.getElementById("data").innerHTML += row;
+
+alert("تم تسجيل بيانات الموظف بنجاح");
+
+
+clearFields();
+
+}
+
+function clearFields() {
+    document.getElementById("name").value = "";
+    document.getElementById("phone").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("department").selectedIndex = 0;
+    document.getElementById("salary").value = "";
+}
+
+</script>
+
+
+</body>
+</html>
